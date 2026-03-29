@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pão Caseiro Simples</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf8f5;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .step-number {
+            min-width: 2rem;
+            height: 2rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
+
+    <main class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Cabeçalho / Imagem -->
+        <div class="relative h-64 sm:h-80 w-full bg-amber-100 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-amber-800/20 mix-blend-multiply"></div>
+            <div class="z-10 text-center p-6 bg-white/80 backdrop-blur-sm rounded-xl border border-white/50 shadow-sm max-w-lg">
+                <i data-lucide="croissant" class="w-12 h-12 mx-auto text-amber-700 mb-2"></i>
+                <span class="text-sm font-medium tracking-widest text-amber-700 uppercase mb-2 block">Receita Básica</span>
+                <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-2">Pão Caseiro Simples</h1>
+                <p class="text-slate-600">Apenas 4 ingredientes para iniciantes na panificação.</p>
+            </div>
+            <div class="absolute bottom-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-medium text-slate-600 shadow-sm">
+                [Imagem de um pão caseiro rústico e crocante]
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 p-6 sm:p-10 relative">
+            
+            <!-- Coluna de Ingredientes -->
+            <aside class="md:col-span-1 border-b md:border-b-0 md:border-r border-slate-200 pb-8 md:pb-0 md:pr-8">
+                <div class="sticky top-6">
+                    <h2 class="text-2xl font-semibold text-amber-800 border-b border-amber-200 pb-2 mb-6 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                        Calculadora
+                    </h2>
+
+                    <!-- Calculadora de Proporção -->
+                    <div class="mb-6 p-4 bg-amber-50 rounded-xl border border-amber-200 shadow-sm">
+                        <div class="mb-4">
+                            <label for="flour-input" class="block text-sm font-semibold text-amber-900 mb-2">Quantidade de Farinha (g):</label>
+                            <input type="number" id="flour-input" value="360" min="100" step="10" class="w-full p-2.5 border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-slate-900 font-bold text-lg transition-all">
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="hydration-input" class="block text-sm font-semibold text-amber-900">Hidratação (<span id="hydration-label">60</span>%):</label>
+                                <button id="reset-hydration-btn" title="Voltar para a hidratação recomendada" class="text-xs bg-amber-200/50 hover:bg-amber-200 text-amber-800 px-2 py-1 rounded-md transition-colors flex items-center gap-1 font-medium">
+                                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Padrão 60%
+                                </button>
+                            </div>
+                            <input type="range" id="hydration-input" value="60" min="50" max="85" step="1" class="w-full accent-amber-600">
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200 flex justify-between items-center">
+                            <span class="text-sm font-semibold text-amber-900">Peso Total da Massa:</span>
+                            <span class="text-lg font-bold text-amber-700"><span id="total-weight">587</span>g</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="font-semibold text-slate-900 block">Farinha de trigo</span>
+                                    <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold tracking-wide">100%</span>
+                                </div>
+                                <span class="text-sm text-slate-600"><strong id="val-flour" class="text-amber-700 text-base">360</strong>g no total. Evite farinhas que já vêm com fermento.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="font-semibold text-slate-900 block">Fermento</span>
+                                    <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold tracking-wide">1% Seco, 3% Fresco</span>
+                                </div>
+                                <span class="text-sm text-slate-600"><strong id="val-yeast-dry" class="text-amber-700 text-base">4</strong>g biológico seco instantâneo, ou <strong id="val-yeast-fresh" class="text-amber-700 text-base">11</strong>g de fermento fresco.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="font-semibold text-slate-900 block">Sal de cozinha</span>
+                                    <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold tracking-wide">2%</span>
+                                </div>
+                                <span class="text-sm text-slate-600"><strong id="val-salt" class="text-amber-700 text-base">7</strong>g no total.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
+                            <div>
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="font-semibold text-slate-900 block">Água</span>
+                                    <span id="hydration-badge" class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold tracking-wide">60%</span>
+                                </div>
+                                <span class="text-sm text-slate-600">Aproximadamente <strong id="val-water" class="text-amber-700 text-base">216</strong>ml, adicionar aos poucos para ajustar a consistência.</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 bg-amber-50 rounded-xl p-4 border border-amber-100">
+                        <h3 class="font-semibold text-amber-800 text-sm mb-2 flex items-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4"></i> Dica de Ouro
+                        </h3>
+                        <p class="text-xs text-amber-900/80 leading-relaxed">
+                            O segredo é usar o máximo de água possível sem deixar a massa grudenta. A hidratação correta é a chave para um miolo macio.
+                        </p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Coluna de Modo de Preparo -->
+            <section class="md:col-span-2">
+                <h2 class="text-2xl font-semibold text-amber-800 border-b border-amber-200 pb-2 mb-6 flex items-center gap-2">
+                    <i data-lucide="chef-hat" class="w-6 h-6"></i>
+                    Modo de Preparo
+                </h2>
+
+                <!-- Mise en place -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2 text-lg">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-amber-600"></i>
+                        Mise en place (Organização Prévia)
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm mb-3">
+                        Antes de sujar as mãos, prepare o seu ambiente de trabalho. Isso vai garantir que não falta nada no meio da receita.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-3">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Separe uma tigela grande e espaçosa.</li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 mt-1 shrink-0"></i> 
+                            <div class="w-full">
+                                <span class="font-semibold block mb-2 text-slate-800">Pese e separe os ingredientes:</span>
+                                <ul class="space-y-2 ml-2 text-slate-600">
+                                    <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></div> <span><strong id="mise-flour" class="text-amber-700 text-base">360</strong>g de farinha de trigo</span></li>
+                                    <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></div> <span><strong id="mise-yeast" class="text-amber-700 text-base">4</strong>g de fermento seco (ou <strong id="mise-yeast-fresh" class="text-amber-700 text-base">11</strong>g fresco)</span></li>
+                                    <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></div> <span><strong id="mise-salt" class="text-amber-700 text-base">7</strong>g de sal</span></li>
+                                    <li class="flex items-start gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></div> <span><strong id="mise-water" class="text-amber-700 text-base">216</strong>ml de água (deixe separada em uma jarra)</span></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Tenha um pano limpo por perto para cobrir a massa nos períodos de descanso.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-8">
+                    
+                    <!-- Passo 1 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">1</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Mistura dos ingredientes secos</h3>
+                            <p class="text-slate-600 leading-relaxed">Em uma tigela grande, coloque a farinha e adicione o fermento de um lado e o sal de outro, para não terem contato direto inicial e o fermento não perder a força. Misture bem e abra um buraco no meio da farinha.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">2</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Hidratação</h3>
+                            <p class="text-slate-600 leading-relaxed">Adicione a água aos poucos, reservando um pouco. Misture com uma colher e depois use as mãos, suje apenas uma para segurar a tigela com a outra.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">3</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Ajuste da consistência</h3>
+                            <p class="text-slate-600 leading-relaxed">Coloque a massa na bancada. Vá adicionando água em pequenas quantidades, como tampinhas de garrafa, se a massa estiver dura.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 4 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">4</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Descanso pré-sova</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Modele uma bola, cubra e deixe descansar por 10 minutos. Isso ajuda a farinha a absorver a água, facilitando o próximo passo.</p>
+                            <button onclick="startTimer(this, 10, 'Descanso pré-sova concluído!')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-200">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Cronômetro: 10 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Passo 5 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">5</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Sova</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Segure a ponta da massa com uma mão e empurre a massa sobre a bancada usando a base da palma da outra mão, sem colocar muita força ou rasgar a massa. Dobre a massa de volta, vire em 90º e repita o movimento. Sove por cerca de 10 a 15 minutos até que ela fique bem lisa e elástica.</p>
+                            <button onclick="startTimer(this, 15, 'Tempo de sova concluído!')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-200">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Cronômetro: 15 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Passo 6 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">6</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Primeira fermentação</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Faça uma bola, volte a massa para a tigela com a parte lisa para cima, cubra com um pano e deixe descansar por cerca de 1 hora, até dobrar de tamanho. Enquanto isso, unte uma assadeira com um pouco de óleo ou manteiga.</p>
+                            <button onclick="startTimer(this, 60, 'Massa cresceu! Hora de modelar.')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-200">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Cronômetro: 1 hora</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Passo 7 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">7</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Modelagem</h3>
+                            <p class="text-slate-600 leading-relaxed">Retire a massa da tigela com delicadeza e coloque na bancada com a parte lisa para baixo. Amasse levemente com a ponta dos dedos até formar um retângulo. Dobre a base levemente para dentro e as laterais para o centro, formando um triângulo. Enrole a partir da ponta do triângulo e, ao chegar na base, arraste suavemente a massa na bancada com as duas mãos para criar tensão na superfície.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 8 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">8</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Segunda fermentação</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Coloque o pão na assadeira untada com a emenda virada para baixo, cubra e deixe descansar por mais 30 minutos.</p>
+                            <button onclick="startTimer(this, 30, 'Segunda fermentação pronta!')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-200">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Cronômetro: 30 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Passo 9 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">9</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Preaquecimento e Vapor</h3>
+                            <p class="text-slate-600 leading-relaxed">Ligue o forno na temperatura máxima, cerca de 250ºC, na parte de baixo. Para criar a casca crocante, prepare vapor, você pode usar um borrifador de água na hora de colocar o pão no forno, ou colocar uma forma com dois panos enrolados e água fervendo na parte inferior do forno, 5 minutos antes de assar.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 10 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">10</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Corte e Cozimento</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Faça um corte de cerca de 0,5 cm de espessura de uma ponta a outra na superfície do pão usando uma faca de serra, formando uma linha levemente curvada. Coloque rapidamente no forno e borrife água, se for o método escolhido. Asse por aproximadamente 50 minutos no total. Se usar a forma com panos, retire a mesma do forno após 15 a 20 minutos. Se o pão não dourar ao final, você pode usar a função grill a 210ºC por 5 minutos.</p>
+                            <button onclick="startTimer(this, 50, 'Pão assado! Verifique se está dourado.')" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
+                                <i data-lucide="flame" class="w-4 h-4"></i>
+                                <span>Cronômetro do Forno: 50 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Passo 11 -->
+                    <div class="flex gap-4 group">
+                        <div class="step-number bg-amber-100 text-amber-800 rounded-full flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition-colors">11</div>
+                        <div class="w-full">
+                            <h3 class="font-semibold text-lg text-slate-900 mb-1">Resfriamento</h3>
+                            <p class="text-slate-600 leading-relaxed mb-3">Retire o pão do forno e espere no mínimo 30 minutos antes de cortá-lo. Deixe esfriar sobre uma grade, ou a boca do fogão desligada, para evitar que o miolo fique empelotado.</p>
+                            <button onclick="startTimer(this, 30, 'Pão resfriado! Pode cortar e aproveitar.')" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-200">
+                                <i data-lucide="wind" class="w-4 h-4"></i>
+                                <span>Cronômetro: 30 min</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- Toast de Notificação do Cronômetro -->
+        <div id="toast" class="fixed bottom-4 right-4 bg-emerald-600 text-white px-6 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3 z-50">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            <span id="toast-message" class="font-medium">Tempo concluído!</span>
+        </div>
+
+    </main>
+
+    <footer class="text-center text-slate-500 text-sm mt-8 pb-8">
+        <p>Receita adaptada para um formato prático e interativo. Bom apetite!</p>
+        <p class="mt-2 flex justify-center items-center gap-1.5">
+            Fonte do YouTube: 
+            <a href="https://youtu.be/nAWHwvnO5SY" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:text-amber-800 transition-colors inline-flex items-center gap-1 font-medium hover:underline underline-offset-2">
+                <i data-lucide="youtube" class="w-5 h-5 text-red-500"></i>
+                Assistir ao vídeo original
+            </a>
+        </p>
+        <p class="mt-4 text-xs opacity-75">copyright @ 2026</p>
+    </footer>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Lógica da Calculadora de Ingredientes
+        const flourInput = document.getElementById('flour-input');
+        const hydrationInput = document.getElementById('hydration-input');
+        const hydrationLabel = document.getElementById('hydration-label');
+        const hydrationBadge = document.getElementById('hydration-badge');
+        const totalWeight = document.getElementById('total-weight');
+        const resetHydrationBtn = document.getElementById('reset-hydration-btn');
+        
+        const valFlour = document.getElementById('val-flour');
+        const valYeastDry = document.getElementById('val-yeast-dry');
+        const valYeastFresh = document.getElementById('val-yeast-fresh');
+        const valSalt = document.getElementById('val-salt');
+        const valWater = document.getElementById('val-water');
+        
+        const miseFlour = document.getElementById('mise-flour');
+        const miseYeast = document.getElementById('mise-yeast');
+        const miseYeastFresh = document.getElementById('mise-yeast-fresh');
+        const miseSalt = document.getElementById('mise-salt');
+        const miseWater = document.getElementById('mise-water');
+
+        function calculateIngredients() {
+            // Se o usuário apagar tudo, consideramos 0 para não quebrar a tela, mas mantemos o input limpo
+            const flour = parseInt(flourInput.value) || 0; 
+            const hydration = parseInt(hydrationInput.value) || 60;
+            
+            const yeastDry = Math.round(flour * 0.01);
+            const yeastFresh = Math.round(flour * 0.03);
+            const salt = Math.round(flour * 0.02);
+            const water = Math.round(flour * (hydration / 100));
+
+            // Atualiza os valores na tela com números inteiros baseados nas porcentagens exatas
+            valFlour.textContent = flour;
+            valYeastDry.textContent = yeastDry;
+            valYeastFresh.textContent = yeastFresh;
+            valSalt.textContent = salt;
+            valWater.textContent = water;
+            
+            hydrationLabel.textContent = hydration;
+            hydrationBadge.textContent = hydration + '%';
+            
+            // Peso total da massa (usando fermento seco como referência)
+            totalWeight.textContent = flour + water + salt + yeastDry;
+
+            // Atualiza os valores no Mise en place
+            miseFlour.textContent = flour;
+            miseYeast.textContent = yeastDry;
+            miseYeastFresh.textContent = yeastFresh;
+            miseSalt.textContent = salt;
+            miseWater.textContent = water;
+        }
+
+        // Adiciona o evento para recalcular sempre que o usuário digitar ou mudar o valor
+        flourInput.addEventListener('input', calculateIngredients);
+        hydrationInput.addEventListener('input', calculateIngredients);
+
+        // Evento para voltar a hidratação ao padrão (60%)
+        resetHydrationBtn.addEventListener('click', () => {
+            hydrationInput.value = 60;
+            calculateIngredients();
+        });
+
+        // Lógica de Checklist dos Passos
+        document.querySelectorAll('.step-number').forEach((stepNum) => {
+            stepNum.classList.add('cursor-pointer');
+            stepNum.title = "Clique para marcar como concluído";
+            
+            const titleElement = stepNum.parentElement.querySelector('h3');
+            if(titleElement) {
+                titleElement.insertAdjacentHTML('beforeend', '<i data-lucide="check" class="w-5 h-5 text-emerald-500 hidden ml-auto check-icon"></i>');
+                titleElement.classList.add('flex', 'justify-between', 'items-center', 'w-full', 'pr-4');
+            }
+
+            stepNum.addEventListener('click', function() {
+                const stepContainer = this.parentElement;
+                const icon = stepContainer.querySelector('.check-icon');
+                
+                stepContainer.classList.toggle('opacity-50');
+                this.classList.toggle('bg-amber-100');
+                this.classList.toggle('text-amber-800');
+                this.classList.toggle('bg-emerald-500');
+                this.classList.toggle('text-white');
+                this.classList.toggle('group-hover:bg-amber-600');
+                
+                if(icon) {
+                    icon.classList.toggle('hidden');
+                }
+            });
+        });
+
+        // Lógica dos Cronômetros e Bloqueio de Tela
+        const timers = new Map();
+        let wakeLock = null;
+
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator && wakeLock === null) {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                }
+            } catch (err) {
+                console.log("Wake Lock não suportado ou negado pelo navegador.");
+            }
+        }
+
+        function releaseWakeLock() {
+            if (timers.size === 0 && wakeLock !== null) {
+                wakeLock.release().then(() => { wakeLock = null; });
+            }
+        }
+
+        function startTimer(buttonElement, minutes, completeMessage) {
+            // Se já houver um timer rodando neste botão, cancela (ação de toggle)
+            if (timers.has(buttonElement)) {
+                clearInterval(timers.get(buttonElement));
+                timers.delete(buttonElement);
+                resetButton(buttonElement, minutes);
+                releaseWakeLock();
+                return;
+            }
+
+            requestWakeLock();
+
+            let secondsRemaining = minutes * 60;
+            
+            // Muda a aparência do botão para estado ativo
+            buttonElement.classList.add('ring-2', 'ring-amber-500', 'bg-amber-50');
+            if (buttonElement.classList.contains('bg-amber-600')) {
+                 buttonElement.classList.replace('bg-amber-600', 'bg-amber-700');
+            }
+
+            updateButtonText(buttonElement, secondsRemaining);
+
+            const intervalId = setInterval(() => {
+                secondsRemaining--;
+                
+                if (secondsRemaining <= 0) {
+                    clearInterval(intervalId);
+                    timers.delete(buttonElement);
+                    resetButton(buttonElement, minutes);
+                    showToast(completeMessage);
+                    playChime();
+                    releaseWakeLock();
+                } else {
+                    updateButtonText(buttonElement, secondsRemaining);
+                }
+            }, 1000);
+
+            timers.set(buttonElement, intervalId);
+        }
+
+        function updateButtonText(button, totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            const timeString = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            button.querySelector('span').innerText = `Pausar (${timeString})`;
+        }
+
+        function resetButton(button, originalMinutes) {
+            button.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-50');
+            if (button.classList.contains('bg-amber-700')) {
+                 button.classList.replace('bg-amber-700', 'bg-amber-600');
+            }
+            const prefix = button.classList.contains('bg-amber-600') ? 'Cronômetro do Forno' : 'Cronômetro';
+            button.querySelector('span').innerText = `${prefix}: ${originalMinutes} min`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 5000);
+        }
+
+        function playChime() {
+            // Tentativa suave de bip sonoro caso o navegador permita
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, ctx.currentTime); // Nota Dó (C5)
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.1);
+                
+                gain.gain.setValueAtTime(0, ctx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1);
+                
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 1);
+            } catch (e) {
+                console.log("Áudio não suportado ou bloqueado pelo navegador.");
+            }
+        }
+    </script>
+</body>
+</html>
